@@ -1,0 +1,345 @@
+/* ============================================================
+   PROJECT — individual work-sample (case-study) page layout.
+   One shared stylesheet for all four work/ pages. Links after
+   tokens.css + base.css (needs the header/nav from base).
+   Contour-link component + JS are NOT needed here.
+   ============================================================ */
+
+main.project {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 200px var(--page-gutter) 160px;
+}
+
+/* ---- Eyebrow — concise credit line above the title ---------- */
+.project-eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+/* ---- Title + subtitle -------------------------------------- */
+.project-title {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.0em;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.project-title .sub {
+  display: block;
+  margin-top: 12px;
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2em;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---- Media frame — bordered 16:9. Swap the inner placeholder
+   note for an <img> or <video> when assets are ready. --------- */
+.media-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 44px 0;
+  background: var(--background-color);   /* no border on media, per site-wide rule */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.media-frame img,
+.media-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.media-frame .placeholder {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.4;
+  text-align: center;
+  padding: 0 20px;
+}
+
+/* ---- Subhead — gerund-led strategic statement -------------- */
+.project-subhead {
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.28em;
+  letter-spacing: -0.01em;
+  margin: 4px 0 28px;
+  max-width: 22ch;
+}
+
+/* ---- Body -------------------------------------------------- */
+.project-body p {
+  font-size: 17px;
+  line-height: 1.6em;
+  margin-bottom: 20px;
+  max-width: 62ch;
+}
+
+/* ---- Role — the credit paragraph, set apart by a rule ------ */
+.project-role {
+  font-size: 17px;
+  line-height: 1.6em;
+  max-width: 62ch;
+  margin-top: 8px;
+  padding-top: 26px;
+  border-top: var(--stroke) solid var(--ink);
+}
+
+/* ---- Scale / positioning line — italic, conditional -------- */
+.project-scale {
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.55em;
+  margin-top: 26px;
+  opacity: 0.75;
+  max-width: 62ch;
+}
+
+/* ---- CTA + back to work ------------------------------------ */
+.project-cta {
+  display: inline-block;
+  margin-top: 40px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+a.project-cta { border-bottom: var(--stroke) solid var(--ink); padding-bottom: 2px; }
+.project-back {
+  display: inline-block;
+  margin-top: 72px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  transition: opacity 0.15s ease;
+}
+.project-back:hover { opacity: 1; }
+
+/* ============================================================
+   LONG-FORM MEMO — section headings, numbered recommendations,
+   and the byline under the title. No page uses these right now;
+   kept as the ready-made treatment for any long read that needs
+   internal structure.
+   base.css zeroes list padding and kills ul markers, so ol has to
+   restore its own indent and numerals here.
+   ============================================================ */
+.project-byline {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  /* Bottom margin does the separating: .project-body h3:first-child zeroes its
+     own top margin, so without this the opening heading crowds the byline. */
+  margin: 18px 0 38px;
+}
+
+.project-body h3 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25em;
+  letter-spacing: -0.01em;
+  max-width: 62ch;
+  margin: 46px 0 16px;
+}
+.project-body h3:first-child { margin-top: 0; }
+
+.project-body ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+  max-width: 62ch;
+  margin-bottom: 20px;
+}
+.project-body ol li {
+  font-size: 17px;
+  line-height: 1.6em;
+  margin-bottom: 18px;
+  padding-left: 0.3em;
+}
+.project-body ol li:last-child { margin-bottom: 0; }
+
+/* ============================================================
+   WRITING SAMPLES — text-hyperlink lists for writing-samples.html
+   and the writing-samples/ project pages. Deliberately plain: no
+   cards, no thumbnails. One hero poster per page carries the image
+   weight; everything else is a link and a line of context.
+   ============================================================ */
+.sample-list {
+  margin-top: 8px;
+  padding-top: 26px;
+  border-top: var(--stroke) solid var(--ink);
+}
+.sample-list li {
+  max-width: 62ch;
+  margin-bottom: 26px;
+}
+.sample-list li:last-child { margin-bottom: 0; }
+
+.sample-link {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35em;
+  border-bottom: var(--stroke) solid var(--ink);
+  padding-bottom: 2px;
+  transition: opacity 0.15s ease;
+}
+.sample-link:hover { opacity: 0.6; }
+
+/* One line of context under each link */
+.sample-note {
+  display: block;
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.55em;
+  opacity: 0.75;
+}
+
+/* ============================================================
+   ABOUT — reuses the content styles above (eyebrow, body, cta,
+   media frame) plus these About-specific pieces for about.html.
+   ============================================================ */
+
+/* Portrait variant of the media frame */
+.media-frame--portrait {
+  aspect-ratio: 4 / 5;
+  max-width: 340px;
+}
+
+/* Large first-person lead statement (sentence case) */
+.about-lead {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.12em;
+  letter-spacing: -0.02em;
+  margin: 4px 0 28px;
+  max-width: 20ch;
+}
+
+/* Labelled details — current focus, location */
+.about-meta {
+  margin-top: 8px;
+  padding-top: 26px;
+  border-top: var(--stroke) solid var(--ink);
+}
+.about-meta .row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 14px;
+  font-size: 16px;
+  line-height: 1.5em;
+}
+.about-meta .row:last-child { margin-bottom: 0; }
+.about-meta .label {
+  flex: 0 0 120px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-top: 2px;
+}
+.about-meta .value { flex: 1; }
+
+/* Contact channels — links inside the meta rows (contact.html) */
+.contact-link {
+  border-bottom: var(--stroke) solid var(--ink);
+  padding-bottom: 1px;
+  transition: opacity 0.15s ease;
+}
+.contact-link:hover { opacity: 0.6; }
+
+/* ============================================================
+   TK — scaffolding marker. Deliberately outside the palette (it
+   is meant to be jarring) so unfinished copy cannot ship
+   unnoticed. Currently UNUSED: every .tk has been replaced with
+   real copy. Kept for the next scaffolded page. Wrap placeholder text in
+   <span class="tk">, and grep 'class="tk"' before publishing.
+   ============================================================ */
+.tk {
+  background: #ffd84d;
+  box-shadow: 0 0 0 3px #ffd84d;
+  font-style: italic;
+}
+.tk::before { content: "TK "; font-weight: 700; font-style: normal; }
+
+/* ---- Responsive -------------------------------------------- */
+@media (max-width: 900px) {
+  main.project { padding-top: 180px; }
+  .project-title { font-size: 34px; }
+  .project-title .sub { font-size: 19px; }
+  .project-subhead { font-size: 21px; }
+  .about-lead { font-size: 27px; }
+}
+
+/* ============================================================
+   PRINT — content pages only. Deliberately lives here and not in
+   base.css: only pages that link project.css get it, so the home
+   reveal and the work grid are untouched.
+
+   On screen the header is fixed and main.project carries 200px of
+   top padding to clear it. On paper a fixed header either repeats
+   on every sheet or collides with that padding, so unpin it, turn
+   the wordmark into a one-line letterhead, and drop the padding.
+   Units are pt here because the output is paper, not pixels.
+   ============================================================ */
+@media print {
+  @page { margin: 18mm 16mm 20mm; }
+
+  body { background: #fff; color: #000; }
+
+  header.container {
+    position: static;
+    display: block;
+    padding: 0 0 14pt;
+    margin-bottom: 26pt;
+    border-bottom: 1pt solid #000;
+  }
+  header.container nav { display: none; }
+
+  /* Two stacked words become one letterhead line. The spans are on
+     separate source lines, so collapsed inline whitespace already
+     supplies the word space: both margins must go to zero or the
+     gap doubles. */
+  .site-title { font-size: 19pt; line-height: 1.1em; }
+  .site-title span { display: inline; }
+  .site-title .indent { margin-left: 0; }
+
+  main.project { max-width: none; width: 100%; padding: 0; margin: 0; }
+
+  /* Screen-only affordances have no meaning on paper. .print-hide is
+     opt-in, for anything that would be absurd inside its own PDF (the
+     memo's "Download as PDF" link being the case that prompted it).
+     Other pages keep their CTAs in print. */
+  .project-back, .tk, .print-hide { display: none; }
+
+  .project-eyebrow { font-size: 8pt; margin-bottom: 12pt; }
+  .project-title { font-size: 21pt; }
+  .project-title .sub { font-size: 11.5pt; margin-top: 8pt; }
+  .project-byline { font-size: 8pt; opacity: 1; margin: 12pt 0 24pt; }
+  .project-subhead { font-size: 13pt; max-width: none; }
+  .about-lead { font-size: 16pt; max-width: 26ch; }
+  .project-body p,
+  .project-body ol li { font-size: 10.5pt; line-height: 1.5em; max-width: none; }
+  .project-body h3 { font-size: 12pt; margin: 20pt 0 8pt; max-width: none; }
+  .project-role,
+  .project-scale { font-size: 9.5pt; max-width: none; }
+
+  /* Pagination. orphans/widows rather than break-inside on <p>:
+     these paragraphs run long, and break-inside would either be
+     ignored or open large gaps. */
+  .project-body p { orphans: 3; widows: 3; }
+  .project-body h3 { break-after: avoid; page-break-after: avoid; }
+  .project-body ol li,
+  .media-frame,
+  .sample-list li { break-inside: avoid; page-break-inside: avoid; }
+}

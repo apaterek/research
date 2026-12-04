@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Attraction scoring · Austin Paterek</title>
+
+<link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/icons/favicon-32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="assets/icons/favicon-16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+<!-- Shared design system: tokens, base, project, then this page's component file.
+     Unlinked page for invited coders, reached by direct URL only. Generated from
+     the research project; edit it there, not here. Nothing typed on this page is
+     sent anywhere (see the security policy above). -->
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/project.css">
+<link rel="stylesheet" href="assets/css/scoring.css?v=6a1fb231">
+</head>
+<body class="scoring">
+
+  <header class="container">
+    <h1 class="site-title">
+      <span>AUSTIN</span>
+      <span class="indent">PATEREK</span>
+    </h1>
+    <nav>
+      <ul>
+        <li data-text="Home"><a href="https://www.austinpaterek.com/">Home</a></li>
+        <li data-text="About"><a href="https://www.austinpaterek.com/about.html">About</a></li>
+        <li data-text="Work"><a href="https://www.austinpaterek.com/work.html">Work</a></li>
+        <li data-text="Contact"><a href="https://www.austinpaterek.com/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="project">
+    <p class="project-eyebrow">Experiential Research</p>
+    <h2 class="project-title">
+      Attraction Scoring
+      <span class="sub">One check at a time. Your answers stay in this browser until you download them.</span>
+    </h2>
+    <noscript><p class="warn">This page needs JavaScript.</p></noscript>
+
+    <div class="toolbar" id="toolbar">
+      <span class="meta" id="meta"></span>
+      <button id="load">Load backup</button>
+      <button id="session">Finish session</button>
+      <button id="finish" class="primary">Review and download</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+
+    <div class="layout">
+      <section class="card" id="main"></section>
+      <aside id="nav" aria-label="Items to score"></aside>
+    </div>
+  </main>
+
+  <script src="assets/js/scoring-data.js?v=6a1fb231"></script>
+  <script src="assets/js/scoring.js?v=6a1fb231"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Austin Paterek</title>
+<meta name="description" content="Research projects by Austin Paterek.">
+<link rel="canonical" href="https://research.austinpaterek.com/">
+
+<link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/icons/favicon-32.png" sizes="32x32">
+<link rel="icon" type="image/png" href="assets/icons/favicon-16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+<!-- Shared design system, copied from the portfolio: tokens + reveal hero. -->
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/reveal.css">
+<script>
+  // The reveal runs once per browser session, as on the portfolio home. After
+  // that, go straight to the projects before anything paints.
+  if (sessionStorage.getItem('ksaResearchRevealDone') === '1') location.replace('projects.html');
+</script>
+<script src="assets/js/reveal.js"></script>
+<script src="assets/js/autoplay.js" defer></script>
+<style>
+  /* Word revealed centered OVER the looping water, one per click. */
+  .frame { position: relative; }
+  .overword {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 16px;
+    pointer-events: none;
+  }
+  .overword .ow-word {
+    font-weight: 700;
+    font-size: clamp(32px, 7vw, 80px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    animation: owPop 0.3s ease both;
+  }
+  @keyframes owPop {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body class="reveal">
+
+  <div class="hint" id="hint">Click Anywhere</div>
+
+  <div class="stage">
+    <div class="frame">
+      <video autoplay muted loop playsinline webkit-playsinline preload="auto"
+             poster="media/video/web/ksa-water-poster.jpg">
+        <source src="media/video/web/ksa-water-loop.mp4" type="video/mp4">
+      </video>
+      <div class="overword" id="overword" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <noscript><p><a href="projects.html">Research projects</a></p></noscript>
+
+  <script>
+    // One word per click over the water. The click after the last word opens
+    // the projects page.
+    var words = ['CREATIVE', 'EXPERIENCE', 'RESEARCH'];
+    var overword = document.getElementById('overword');
+    var nextColor = KSAReveal.makeColorCycler(3);
+    var clicks = 0;
+
+    function advance() {
+      if (clicks < words.length) {
+        overword.innerHTML =
+          '<span class="ow-word" style="color:' + nextColor() + '">' + words[clicks] + '</span>';
+        clicks++;
+      } else {
+        sessionStorage.setItem('ksaResearchRevealDone', '1');
+        location.href = 'projects.html';
+      }
+    }
+    document.addEventListener('click', advance);
+    document.addEventListener('keydown', function (e) {
+      if (!e.repeat && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); advance(); }
+    });
+    // Coming back with the browser's Back button starts the sequence again.
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) { clicks = 0; overword.innerHTML = ''; }
+    });
+  </script>
+
+</body>
+</html>
