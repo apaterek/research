@@ -1,25 +1,35 @@
 "use strict";
 (() => {
 const letter = (new URLSearchParams(location.search).get("c") || "").toUpperCase();
-if (!SCORING.coders.includes(letter)) {
+const set = SCORING.sets.find(s => s.coders.includes(letter));
+if (!set) {
   document.getElementById("toolbar").hidden = true;
   document.getElementById("nav").hidden = true;
   const box = document.getElementById("main");
   const note = document.createElement("p");
   note.textContent = "Open the link you were sent, or choose your coder letter.";
-  const row = document.createElement("div");
-  row.className = "row";
-  for (const c of SCORING.coders) {
-    const a = document.createElement("a");
-    a.className = "project-cta";
-    a.href = "?c=" + c;
-    a.textContent = "Coder " + c;
-    row.append(a);
+  box.append(note);
+  for (const s of SCORING.sets) {
+    if (s.label) {
+      const h = document.createElement("h3");
+      h.className = "set-label";
+      h.textContent = s.label;
+      box.append(h);
+    }
+    const row = document.createElement("div");
+    row.className = "row";
+    for (const c of s.coders) {
+      const a = document.createElement("a");
+      a.className = "project-cta";
+      a.href = "?c=" + c;
+      a.textContent = "Coder " + c;
+      row.append(a);
+    }
+    box.append(row);
   }
-  box.append(note, row);
   return;
 }
-const D = Object.assign({coder: letter}, SCORING.data);
+const D = Object.assign({coder: letter}, set.data);
 const ITEMS = D.axes.flatMap(a => a.items.map(i => ({...i, axis: a})));
 const KEY = "em-scores-" + D.version + "-" + D.coder;
 const FORMAT = "experience-matrix-scores/2";
@@ -29,7 +39,8 @@ const AXIS = Object.fromEntries(D.axes.map(a => [a.name, a]));
 const MATRICES = [
   {title: "Frame and Agency", x: "Frame", y: "Agency", topIsHigh: true},
   {title: "Participation and Connection", x: "Participation", y: "Connection", topIsHigh: false}
-];
+].filter(d => AXIS[d.x] && AXIS[d.y]);  // a codebook without an axis (v0.5 has only Frame and Agency) drops its matrix
+const ONE = MATRICES.length === 1;
 const blank = () => ({scores: {}, item_notes: {}, evidence: "", notes: "", reopened: ""});
 const fresh = () => ({units: {}, pilot_hours: "", u: 0, i: 0, view: "item", session: 0, placements: {}, queue: [], queue_total: 0, draft: {}});
 let state = fresh();
@@ -180,7 +191,7 @@ function sessionView(m) {
   const ready = readyToPlace();
   const part = D.units.filter(u => answered(u.id) > 0 && answered(u.id) < ITEMS.length).length;
   m.append(el("div", {class: "unit-head"}, el("h2", {text: "Finish this session"}),
-    el("p", {text: "Next you place a dot for each fully scored item on two blank matrices."})));
+    el("p", {text: "Next you place a dot for each fully scored item on " + (ONE ? "a blank matrix." : "two blank matrices.")})));
   if (ready.length) m.append(el("p", {text: ready.length + (ready.length === 1 ? " item is" : " items are") + " ready. Their checks lock when you start."}),
     el("ul", {}, ...ready.map(u => el("li", {text: u.name}))));
   else m.append(el("p", {text: "Nothing new to place yet. An item is ready once every check has a score or a ?."}));
@@ -263,14 +274,14 @@ function matrix(def, onChange) {
     el("div", {class: "end", text: def.topIsHigh ? yLow : yHigh}));
 }
 
-const NAMES = ["Frame", "Agency", "Participation", "Connection"];
+const NAMES = ["Frame", "Agency", "Participation", "Connection"].filter(n => AXIS[n]);
 const dotsSet = () => NAMES.every(n => state.draft[n] !== undefined);
 
 function placeView(m) {
   const u = D.units.find(x => x.id === state.queue[0]);
   const confirmButton = el("button", {class: "primary push", text: "Confirm dots", onclick: confirmDots});
   const ready = () => { confirmButton.disabled = state.draft.cant ? !(state.draft.reason || "").trim() : !dotsSet(); };
-  m.append(head(u), el("p", {text: "Where does it live? Place one dot on each matrix, from your sense of the whole experience."}),
+  m.append(head(u), el("p", {text: "Where does it live? Place " + (ONE ? "a dot on the matrix" : "one dot on each matrix") + ", from your sense of the whole experience."}),
     el("div", {class: "matrices"}, ...MATRICES.map(d => matrix(d, ready))));
   const box = el("input", {type: "checkbox"});
   box.checked = !!state.draft.cant;
@@ -282,14 +293,14 @@ function placeView(m) {
   reason.addEventListener("input", () => { state.draft.reason = reason.value; save(); ready(); });
   m.append(el("label", {}, box, "I can't place this one"), reasonLabel,
     el("div", {class: "row"}, el("button", {text: "Download backup", onclick: () => download(false)}), confirmButton),
-    el("p", {class: "hint", text: "Click or drag to place. With a matrix selected, arrow keys move the dot (hold Shift for bigger steps)."}));
+    el("p", {class: "hint", text: "Click or drag to place. With " + (ONE ? "the" : "a") + " matrix selected, arrow keys move the dot (hold Shift for bigger steps)."}));
   ready();
 }
 
 function confirmDots() {
   const d = state.draft, skip = !!d.cant;
   if (skip ? !(d.reason || "").trim() : !dotsSet()) return;
-  const at = n => skip ? null : d[n];
+  const at = n => skip || !AXIS[n] ? null : d[n];
   state.placements[state.queue[0]] = {session: state.session, order: state.queue_total - state.queue.length + 1,
     at: new Date().toISOString(), frame: at("Frame"), agency: at("Agency"), participation: at("Participation"),
     connection: at("Connection"), cant_place: skip ? d.reason.trim() : ""};

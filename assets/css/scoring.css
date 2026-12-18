@@ -106,12 +106,15 @@ textarea[readonly] { opacity: 0.55; }
 input[type="checkbox"] { margin-right: 10px; accent-color: var(--ink); }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; }
 .row .push { margin-left: auto; }
+.set-label { font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; margin-top: 40px; }
+.set-label + .row { margin-top: 16px; }
 .warn { font-weight: 700; }
 .card p.hint, #nav p.hint { font-size: 13px; line-height: 1.5; opacity: 0.65; margin-top: 18px; }
 .locked { margin-bottom: 18px; padding: 14px 16px; border: var(--stroke) dashed var(--ink); border-radius: 12px; font-size: 14px; line-height: 1.5; }
 
 /* ---- Placement matrices ------------------------------------ */
 .matrices { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 36px; margin-top: 28px; }
+.matrix:only-child { max-width: 460px; }
 .matrix h3 { font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; }
 .matrix p.means { font-size: 13px; line-height: 1.45; min-height: 5.8em; margin-bottom: 10px; }
 .end { text-align: center; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
